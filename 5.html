@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شواهد أداء الواجبات الوظيفية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .table-border {
+            border: 1px solid #000;
+        }
+        
+        .cell-border {
+            border: 1px solid #000;
+        }
+        
+        .evidence-box {
+            min-height: 140px;
+            border: 1px dashed #ccc;
+            background-color: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 12px;
+        }
+        
+        /* زيادة ارتفاع الصور بشكل أكبر */
+        .uploaded-image {
+            width: 100% !important;
+            height: 220px !important;
+            object-fit: contain !important;
+            border-radius: 6px;
+        }
+        
+        .image-container {
+            width: 100%;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+        }
+        
+        /* تقليل ارتفاع الجدول */
+        .table-row {
+            min-height: 36px;
+        }
+        
+        /* الألوان الجديدة للجدول */
+        .header-primary {
+            background-color: #8a7cb8 !important; /* رمادي-أزرق داكن */
+            color: white !important;
+        }
+        
+        .header-secondary {
+            background-color: #cee1de !important; /* رمادي-أزرق متوسط */
+            color: white !important;
+        }
+        
+        /* جعل عبارة "متوفر" و "غير متوفر" باللون الأسود */
+        .header-secondary .cell-border:nth-child(2),
+        .header-secondary .cell-border:nth-child(3) {
+            color: black !important;
+        }
+        
+        /* تحسينات الطباعة */
+        @media print {
+            body { 
+                font-size: 10px !important;
+                padding: 5px !important;
+                margin: 0 !important;
+                background: white !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            
+            .no-print { 
+                display: none !important; 
+            }
+            
+            .evidence-box { 
+                border: 1px solid #000 !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                background-color: #f9f9f9 !important;
+            }
+            
+            .uploaded-image {
+                height: 150px !important;
+                max-width: 100% !important;
+                border: none !important;
+            }
+            
+            /* إجبار عرض صندوقين في كل سطر أثناء الطباعة */
+            .print-container {
+                display: flex !important;
+                flex-wrap: wrap !important;
+                justify-content: space-between !important;
+                width: 100% !important;
+            }
+            
+            .print-item {
+                width: 48% !important;
+                margin-bottom: 10px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            
+            /* تحسين الجدول للطباعة */
+            .table-border {
+                border: 1px solid #000 !important;
+                font-size: 9px !important;
+            }
+            
+            .cell-border {
+                border: 1px solid #000 !important;
+                padding: 2px 4px !important;
+            }
+            
+            /* إزالة الحدود الإضافية من العناصر الداخلية */
+            .cell-border * {
+                border: none !important;
+                box-shadow: none !important;
+                outline: none !important;
+            }
+            
+            /* تحسين حجم الخط للقوائم المنسدلة */
+            select {
+                font-size: 9px !important;
+                padding: 2px 3px !important;
+                line-height: 1.2 !important;
+                height: auto !important;
+                background: white !important;
+                border: 1px solid #000 !important;
+            }
+            
+            /* تحسين حجم الخط للنص في الجدول */
+            .text-xs, .text-sm {
+                font-size: 9px !important;
+            }
+            
+            /* تحسين الراديو بوتون */
+            input[type="radio"] {
+                width: 10px !important;
+                height: 10px !important;
+                border: 1px solid #000 !important;
+            }
+            
+            /* إخفاء العناصر غير الضرورية في الطباعة */
+            .upload-options,
+            .upload-btn,
+            .absolute {
+                display: none !important;
+            }
+            
+            /* إخفاء أزرار التعديل والحذف في الصور */
+            .image-container .absolute {
+                display: none !important;
+            }
+            
+            /* تحسين الهيدر */
+            .text-center {
+                padding: 5px !important;
+                margin-bottom: 10px !important;
+                border: none !important;
+            }
+            
+            h1 {
+                font-size: 14px !important;
+                margin-bottom: 5px !important;
+                border: none !important;
+            }
+            
+            h2 {
+                font-size: 11px !important;
+                border: none !important;
+            }
+            
+            /* تحسين العناوين فوق صناديق الصور */
+            .font-bold.text-sm {
+                font-size: 10px !important;
+                border: none !important;
+            }
+            
+            /* تقليل المسافات */
+            .mt-6 {
+                margin-top: 15px !important;
+            }
+            
+            .mb-4 {
+                margin-bottom: 10px !important;
+            }
+            
+            /* إصلاح عرض الجدول */
+            .min-w-full {
+                min-width: 100% !important;
+            }
+            
+            /* الحفاظ على ألوان الجدول في الطباعة */
+            .header-primary {
+                background-color: #8a7cb8 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color: white !important;
+            }
+            
+            .header-secondary {
+                background-color: #cee1de !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color: white !important;
+            }
+            
+            .bg-gray-50 {
+                background-color: #f9f9f9 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            
+            .bg-gray-100 {
+                background-color: #f0f0f0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            
+            /* إزالة أي تأثيرات إضافية */
+            * {
+                box-shadow: none !important;
+                text-shadow: none !important;
+            }
+            
+            /* التأكد من أن النص داخل الخلايا لا تظهر له حدود */
+            .cell-border div,
+            .cell-border p,
+            .cell-border span {
+                border: none !important;
+                background: transparent !important;
+            }
+            
+            /* الحفاظ على اللون الأسود لعبارة "متوفر" و "غير متوفر" في الطباعة */
+            .header-secondary .cell-border:nth-child(2),
+            .header-secondary .cell-border:nth-child(3) {
+                color: black !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+
+        /* تحسينات للأجهزة الصغيرة */
+        @media (max-width: 640px) {
+            .table-row {
+                min-height: 32px;
+            }
+            
+            .evidence-box {
+                min-height: 120px;
+            }
+            
+            .uploaded-image {
+                height: 180px !important;
+            }
+            
+            .image-container {
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white p-2 md:p-4 font-sans">
+    <div class="max-w-6xl mx-auto px-1 md:px-0">
+        <!-- Header -->
+        <div class="text-center mb-4 md:mb-6 p-2 md:p-4 rounded-lg" style="background-color: #483c70; color: white;">
+            <h1 class="text-lg md:text-2xl font-bold mb-1">شواهد</h1>
+            <h2 class="text-sm md:text-lg font-semibold">1- أداء الواجبات الوظيفية (10%)</h2>
+        </div>
+
+        <!-- Main Table -->
+        <div class="table-border overflow-x-auto">
+
+            <!-- Table Headers - الصف الأول -->
+            <div class="grid grid-cols-12 cell-border min-w-full table-row header-primary">
+                <div class="col-span-5 p-1 md:p-2 cell-border font-bold text-center text-xs">الفقرة</div>
+                <div class="col-span-3 p-1 md:p-2 cell-border font-bold text-center text-xs">توفر الشاهد والدليل</div>
+                <div class="col-span-4 p-1 md:p-2 cell-border font-bold text-center text-xs">نوع الشاهد</div>
+            </div>
+
+            <!-- Sub Headers - الصف الثاني -->
+            <div class="grid grid-cols-12 cell-border min-w-full table-row header-secondary">
+                <div class="col-span-5 p-1 md:p-2 cell-border"></div>
+                <div class="col-span-1 p-1 md:p-2 cell-border font-bold text-center text-xs">متوفر</div>
+                <div class="col-span-2 p-1 md:p-2 cell-border font-bold text-center text-xs">غير متوفر</div>
+                <div class="col-span-4 p-1 md:p-2 cell-border"></div>
+            </div>
+
+            <!-- باقي الصفوف تبقى كما هي -->
+            <!-- Row 1 -->
+            <div class="grid grid-cols-12 cell-border min-w-full table-row">
+                <div class="col-span-5 p-1 md:p-2 cell-border text-xs">1. التقيد بالدوام الرسمي.</div>
+                <div class="col-span-1 p-1 md:p-2 cell-border text-center">
+                    <input type="radio" name="evidence1" value="available" class="w-3 h-3" onchange="toggleSelect(1, this.checked)">
+                </div>
+                <div class="col-span-2 p-1 md:p-2 cell-border text-center">
+                    <input type="radio" name="evidence1" value="not_available" class="w-3 h-3" onchange="toggleSelect(1, false)">
+                </div>
+                <div class="col-span-4 p-1 md:p-2 cell-border">
+                    <select id="select1" class="w-full p-0.5 text-xs border rounded bg-gray-100" disabled>
+                        <option value="">اختر نوع الشاهد</option>
+                        <option value="صور توثيقية">صور توثيقية</option>
+                        <option value="مستندات وتقارير رسمية">مستندات وتقارير رسمية</option>
+                        <option value="نماذج إلكترونية أو ورقية">نماذج إلكترونية أو ورقية</option>
+                        <option value="رسائل إلكترونية">رسائل إلكترونية</option>
+                        <option value="خطابات رسمية">خطابات رسمية</option>
+                        <option value="نتائج أو إحصائيات">نتائج أو إحصائيات</option>
+                        <option value="شهادات أو تكريمات">شهادات أو تكريمات</option>
+                        <option value="ملاحظات المشرف أو مدير المدرسة">ملاحظات المشرف أو مدير المدرسة</option>
+                        <option value="رسائل واتساب ذات صلة بالعمل">رسائل واتساب ذات صلة بالعمل</option>
+                        <option value="مشاركات في منصات تعليمية">مشاركات في منصات تعليمية</option>
+                        <option value="نماذج تقييم أو استبيانات من الطلاب أو أولياء الأمور">نماذج تقييم أو استبيانات من الطلاب أو أولياء الأمور</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- باقي الصفوف 2، 3، 4 تبقى كما هي -->
+            <!-- Row 2 -->
+            <div class="grid grid-cols-12 cell-border min-w-full table-row">
+                <div class="col-span-5 p-1 md:p-2 cell-border text-xs">2. تأدية الحصص الدراسية وفق الجدول الدراسي</div>
+                <div class="col-span-1 p-1 md:p-2 cell-border text-center">
+                    <input type="radio" name="evidence2" value="available" class="w-3 h-3" onchange="toggleSelect(2, this.checked)">
+                </div>
+                <div class="col-span-2 p-1 md:p-2 cell-border text-center">
+                    <input type="radio" name="evidence2" value="not_available" class="w-3 h-3" onchange="toggleSelect(2, false)">
+                </div>
+                <div class="col-span-4 p-1 md:p-2 cell-border">
+                    <select id="select2" class="w-full p-0.5 text-xs border rounded bg-gray-100" disabled>
+                        <option value="">اختر نوع الشاهد</option>
+                        <option value="صور توثيقية">صور توثيقية</option>
+                        <option value="مستندات وتقارير رسمية">مستندات وتقارير رسمية</option>
+                        <option value="نماذج إلكترونية أو ورقية">نماذج إلكترونية أو ورقية</option>
+                        <option value="رسائل إلكترونية">رسائل إلكترونية</option>
+                        <option value="خطابات رسمية">خطابات رسمية</option>
+                        <option value="نتائج أو إحصائيات">نتائج أو إحصائيات</option>
+                        <option value="شهادات أو تكريمات">شهادات أو تكريمات</option>
+                        <option value="ملاحظات المشرف أو مدير المدرسة">ملاحظات المشرف أو مدير المدرسة</option>
+                        <option value="رسائل واتساب ذات صلة بالعمل">رسائل واتساب ذات صلة بالعمل</option>
+                        <option value="مشاركات في منصات تعليمية">مشاركات في منصات تعليمية</option>
+                        <option value="نماذج تقييم أو استبيانات من الطلاب أو أولياء الأمور">نماذج تقييم أو استبيانات من الطلاب أو أولياء الأمور</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="grid grid-cols-12 cell-border min-w-full table-row">
+                <div class="col-span-5 p-1 md:p-2 cell-border text-xs">3. - المشاركة في الإشراف والمناوبة وحصص الانتظار.</div>
+                <div class="col-span-1 p-1 md:p-2 cell-border text-center">
+                    <input type="radio" name="evidence3" value="available" class="w-3 h-3" onchange="toggleSelect(3, this.checked)">
+                </div>
+                <div class="col-span-2 p-1 md:p-2 cell-border text-center">
+                    <input type="radio" name="evidence3" value="not_available" class="w-3 h-3" onchange="toggleSelect(3, false)">
+                </div>
+                <div class="col-span-4 p-1 md:p-2 cell-border">
+                    <select id="select3" class="w-full p-0.5 text-xs border rounded bg-gray-100" disabled>
+                        <option value="">اختر نوع الشاهد</option>
+                        <option value="صور توثيقية">صور توثيقية</option>
+                        <option value="مستندات وتقارير رسمية">مستندات وتقارير رسمية</option>
+                        <option value="نماذج إلكترونية أو ورقية">نماذج إلكترونية أو ورقية</option>
+                        <option value="رسائل إلكترونية">رسائل إلكترونية</option>
+                        <option value="خطابات رسمية">خطابات رسمية</option>
+                        <option value="نتائج أو إحصائيات">نتائج أو إحصائيات</option>
+                        <option value="شهادات أو تكريمات">شهادات أو تكريمات</option>
+                        <option value="ملاحظات المشرف أو مدير المدرسة">ملاحظات المشرف أو مدير المدرسة</option>
+                        <option value="رسائل واتساب ذات صلة بالعمل">رسائل واتساب ذات صلة بالعمل</option>
+                        <option value="مشاركات في منصات تعليمية">مشاركات في منصات تعليمية</option>
+                        <option value="نماذج تقييم أو استبيانات من الطلاب أو أولياء الأمور">نماذج تقييم أو استبيانات من الطلاب أو أولياء الأمور</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="grid grid-cols-12 cell-border min-w-full table-row">
+                <div class="col-span-5 p-1 md:p-2 cell-border text-xs">4. - إعداد ومتابعة الدروس والواجبات والاختبارات.</div>
+                <div class="col-span-1 p-1 md:p-2 cell-border text-center">
+                    <input type="radio" name="evidence4" value="available" class="w-3 h-3" onchange="toggleSelect(4, this.checked)">
+                </div>
+                <div class="col-span-2 p-1 md:p-2 cell-border text-center">
+                    <input type="radio" name="evidence4" value="not_available" class="w-3 h-3" onchange="toggleSelect(4, false)">
+                </div>
+                <div class="col-span-4 p-1 md:p-2 cell-border">
+                    <select id="select4" class="w-full p-0.5 text-xs border rounded bg-gray-100" disabled>
+                        <option value="">اختر نوع الشاهد</option>
+                        <option value="صور توثيقية">صور توثيقية</option>
+                        <option value="مستندات وتقارير رسمية">مستندات وتقارير رسمية</option>
+                        <option value="نماذج إلكترونية أو ورقية">نماذج إلكترونية أو ورقية</option>
+                        <option value="رسائل إلكترونية">رسائل إلكترونية</option>
+                        <option value="خطابات رسمية">خطابات رسمية</option>
+                        <option value="نتائج أو إحصائيات">نتائج أو إحصائيات</option>
+                        <option value="شهادات أو تكريمات">شهادات أو تكريمات</option>
+                        <option value="ملاحظات المشرف أو مدير المدرسة">ملاحظات المشرف أو مدير المدرسة</option>
+                        <option value="رسائل واتساب ذات صلة بالعمل">رسائل واتساب ذات صلة بالعمل</option>
+                        <option value="مشاركات في منصات تعليمية">مشاركات في منصات تعليمية</option>
+                        <option value="نماذج تقييم أو استبيانات من الطلاب أو أولياء الأمور">نماذج تقييم أو استبيانات من الطلاب أو أولياء الأمور</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- باقي الكود يبقى كما هو -->
+        <!-- Evidence Upload Sections -->
+        <div class="mt-4 md:mt-6 flex flex-wrap justify-between gap-2 md:gap-4 print-container">
+            <!-- Evidence Box 1 -->
+            <div class="text-center w-full md:w-[48%] print-item">
+                <h3 class="font-bold text-xs md:text-sm mb-1 md:mb-2 text-gray-800">1. التقيد بالدوام الرسمي</h3>
+                <div class="evidence-container">
+                    <div class="evidence-box mb-1" data-box="1">
+                        <div class="upload-options">
+                            <p class="mb-1 md:mb-2 text-xs text-gray-600">اختر طريقة رفع الصورة:</p>
+                            <div class="flex flex-col gap-1 md:gap-2">
+                                <button class="upload-btn bg-emerald-600 text-white px-2 py-1 text-xs rounded hover:bg-emerald-700" onclick="uploadFromFile(1)">
+                                    📁 من الملفات
+                                </button>
+                                <button class="upload-btn bg-sky-600 text-white px-2 py-1 text-xs rounded hover:bg-sky-700" onclick="uploadFromCamera(1)">
+                                    📷 من الكاميرا
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Evidence Box 2 -->
+            <div class="text-center w-full md:w-[48%] print-item">
+                <h3 class="font-bold text-xs md:text-sm mb-1 md:mb-2 text-gray-800">2. تأدية الحصص الدراسية وفق الجدول الدراسي</h3>
+                <div class="evidence-container">
+                    <div class="evidence-box mb-1" data-box="2">
+                        <div class="upload-options">
+                            <p class="mb-1 md:mb-2 text-xs text-gray-600">اختر طريقة رفع الصورة:</p>
+                            <div class="flex flex-col gap-1 md:gap-2">
+                                <button class="upload-btn bg-emerald-600 text-white px-2 py-1 text-xs rounded hover:bg-emerald-700" onclick="uploadFromFile(2)">
+                                    📁 من الملفات
+                                </button>
+                                <button class="upload-btn bg-sky-600 text-white px-2 py-1 text-xs rounded hover:bg-sky-700" onclick="uploadFromCamera(2)">
+                                    📷 من الكاميرا
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Evidence Box 3 -->
+            <div class="text-center w-full md:w-[48%] print-item">
+                <h3 class="font-bold text-xs md:text-sm mb-1 md:mb-2 text-gray-800">3. المشاركة في الإشراف والمناوبة وحصص الانتظار</h3>
+                <div class="evidence-container">
+                    <div class="evidence-box mb-1" data-box="3">
+                        <div class="upload-options">
+                            <p class="mb-1 md:mb-2 text-xs text-gray-600">اختر طريقة رفع الصورة:</p>
+                            <div class="flex flex-col gap-1 md:gap-2">
+                                <button class="upload-btn bg-emerald-600 text-white px-2 py-1 text-xs rounded hover:bg-emerald-700" onclick="uploadFromFile(3)">
+                                    📁 من الملفات
+                                </button>
+                                <button class="upload-btn bg-sky-600 text-white px-2 py-1 text-xs rounded hover:bg-sky-700" onclick="uploadFromCamera(3)">
+                                    📷 من الكاميرا
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Evidence Box 4 -->
+            <div class="text-center w-full md:w-[48%] print-item">
+                <h3 class="font-bold text-xs md:text-sm mb-1 md:mb-2 text-gray-800">4. إعداد ومتابعة الدروس والواجبات والاختبارات</h3>
+                <div class="evidence-container">
+                    <div class="evidence-box mb-1" data-box="4">
+                        <div class="upload-options">
+                            <p class="mb-1 md:mb-2 text-xs text-gray-600">اختر طريقة رفع الصورة:</p>
+                            <div class="flex flex-col gap-1 md:gap-2">
+                                <button class="upload-btn bg-emerald-600 text-white px-2 py-1 text-xs rounded hover:bg-emerald-700" onclick="uploadFromFile(4)">
+                                    📁 من الملفات
+                                </button>
+                                <button class="upload-btn bg-sky-600 text-white px-2 py-1 text-xs rounded hover:bg-sky-700" onclick="uploadFromCamera(4)">
+                                    📷 من الكاميرا
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Print Button -->
+        <button id="printBtn" class="fixed bottom-4 right-4 bg-purple-600 text-white px-3 py-2 text-xs rounded-lg shadow-lg hover:bg-purple-700 transition-colors no-print z-50">
+            🖨️ طباعة النموذج
+        </button>
+    </div>
+
+    <script>
+        // نفس الكود السابق للدوال والوظائف
+        function toggleSelect(rowNumber, isAvailable) {
+            const select = document.getElementById(`select${rowNumber}`);
+            if (isAvailable) {
+                select.disabled = false;
+                select.classList.remove('bg-gray-100');
+                select.classList.add('bg-white');
+            } else {
+                select.disabled = true;
+                select.classList.remove('bg-white');
+                select.classList.add('bg-gray-100');
+                select.value = '';
+            }
+        }
+
+        function uploadFromFile(boxNumber) {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        displayImage(boxNumber, e.target.result);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        }
+
+        function uploadFromCamera(boxNumber) {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = 'image/*';
+                input.capture = 'environment';
+                input.setAttribute('capture', 'camera');
+                input.onchange = function(e) {
+                    const file = e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            displayImage(boxNumber, e.target.result);
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                };
+                input.click();
+                return;
+            }
+
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.setAttribute('capture', 'environment');
+            input.setAttribute('accept', 'image/*;capture=camera');
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        displayImage(boxNumber, e.target.result);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        }
+
+        function displayImage(boxNumber, imageSrc) {
+            const box = document.querySelector(`[data-box="${boxNumber}"]`);
+            const container = document.createElement('div');
+            container.className = 'image-container relative';
+            const img = document.createElement('img');
+            img.src = imageSrc;
+            img.alt = 'شاهد ' + boxNumber;
+            img.className = 'uploaded-image';
+            const buttonsDiv = document.createElement('div');
+            buttonsDiv.className = 'absolute top-1 right-1 flex gap-1 no-print';
+            const editBtn = document.createElement('button');
+            editBtn.className = 'bg-blue-600 text-white p-1 rounded-full hover:bg-blue-700 shadow text-xs';
+            editBtn.title = 'تعديل';
+            editBtn.innerHTML = '✏️';
+            editBtn.onclick = function() { editImage(boxNumber); };
+            const deleteBtn = document.createElement('button');
+            deleteBtn.className = 'bg-red-500 text-white p-1 rounded-full hover:bg-red-600 shadow text-xs';
+            deleteBtn.title = 'حذف';
+            deleteBtn.innerHTML = '🗑️';
+            deleteBtn.onclick = function() { deleteImage(boxNumber); };
+            buttonsDiv.appendChild(editBtn);
+            buttonsDiv.appendChild(deleteBtn);
+            container.appendChild(img);
+            container.appendChild(buttonsDiv);
+            box.innerHTML = '';
+            box.appendChild(container);
+            box.style.border = '1px solid #10b981';
+            box.style.backgroundColor = '#f0fdf4';
+            box.style.minHeight = '220px';
+        }
+
+        function editImage(boxNumber) {
+            const options = `
+                <div class="upload-options">
+                    <p class="mb-1 md:mb-2 text-gray-600 text-xs">اختر صورة جديدة:</p>
+                    <div class="flex flex-col gap-1 md:gap-2">
+                        <button class="upload-btn bg-emerald-600 text-white px-2 py-1 text-xs rounded hover:bg-emerald-700" onclick="uploadFromFile(${boxNumber})">
+                            📁 من الملفات
+                        </button>
+                        <button class="upload-btn bg-sky-600 text-white px-2 py-1 text-xs rounded hover:bg-sky-700" onclick="uploadFromCamera(${boxNumber})">
+                            📷 من الكاميرا
+                        </button>
+                        <button class="upload-btn bg-gray-500 text-white px-2 py-1 text-xs rounded hover:bg-gray-600" onclick="cancelEdit(${boxNumber})">
+                            ❌ إلغاء
+                        </button>
+                    </div>
+                </div>
+            `;
+            const box = document.querySelector(`[data-box="${boxNumber}"]`);
+            const currentImage = box.querySelector('img').src;
+            box.setAttribute('data-backup', currentImage);
+            box.innerHTML = options;
+            box.style.border = '1px dashed #ccc';
+            box.style.backgroundColor = '#f9f9f9';
+            box.style.minHeight = '140px';
+        }
+
+        function cancelEdit(boxNumber) {
+            const box = document.querySelector(`[data-box="${boxNumber}"]`);
+            const backupImage = box.getAttribute('data-backup');
+            if (backupImage) {
+                displayImage(boxNumber, backupImage);
+                box.removeAttribute('data-backup');
+            }
+        }
+
+        function deleteImage(boxNumber) {
+            if (confirm('هل أنت متأكد من حذف هذه الصورة؟')) {
+                const box = document.querySelector(`[data-box="${boxNumber}"]`);
+                if (box) {
+                    box.innerHTML = `
+                        <div class="upload-options">
+                            <p class="mb-1 md:mb-2 text-xs text-gray-600">اختر طريقة رفع الصورة:</p>
+                            <div class="flex flex-col gap-1 md:gap-2">
+                                <button class="upload-btn bg-emerald-600 text-white px-2 py-1 text-xs rounded hover:bg-emerald-700" onclick="uploadFromFile(${boxNumber})">
+                                    📁 من الملفات
+                                </button>
+                                <button class="upload-btn bg-sky-600 text-white px-2 py-1 text-xs rounded hover:bg-sky-700" onclick="uploadFromCamera(${boxNumber})">
+                                    📷 من الكاميرا
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    box.style.border = '1px dashed #ccc';
+                    box.style.backgroundColor = '#f9f9f9';
+                    box.style.minHeight = '140px';
+                    box.removeAttribute('data-backup');
+                }
+            }
+        }
+
+        function printForm() {
+            window.print();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const printBtn = document.getElementById('printBtn');
+            if (printBtn) {
+                printBtn.addEventListener('click', printForm);
+            }
+        });
+    </script>
+</body>
+</html>
